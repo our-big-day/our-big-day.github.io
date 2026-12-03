@@ -1,24 +1,28 @@
 /**
  * ============================================================================
- *  PARTH & DARSHINI — E-WEDDING INVITATION INTERACTIVITY
+ *  PARTH & DARSHINI | E-WEDDING INVITATION INTERACTIVITY (V2)
  * ============================================================================
  */
 (function () {
   "use strict";
 
-  const inviteData = window.DEFAULT_INVITATION_DATA;
+  const inviteData =
+    typeof structuredClone === "function"
+      ? structuredClone(window.DEFAULT_INVITATION_DATA)
+      : JSON.parse(JSON.stringify(window.DEFAULT_INVITATION_DATA));
   let activeDayFilter = "all";
   let toastTimer = null;
+  let lastModalTrigger = null;
 
   // ==========================================================================
-  // GOLD-FOIL RITUAL ICONS (Cohesive Transparent PNG Artwork)
+  // BURNISHED GOLD FOIL LINE-ART RITUAL ICONS
   // ==========================================================================
   const EVENT_ICONS = {
-    ganesha: `<img src="assets/ganesha-crest.png" alt="" class="ritual-icon-img" />`,
-    kalash: `<img src="assets/icon-kalash.png" alt="" class="ritual-icon-img" />`,
-    haldi: `<img src="assets/icon-haldi.png" alt="" class="ritual-icon-img" />`,
-    garba: `<img src="assets/icon-garba.png" alt="" class="ritual-icon-img" />`,
-    mandap: `<img src="assets/icon-mandap.png" alt="" class="ritual-icon-img" />`
+    ganesha: `<img src="assets/ganesha-crest.png" width="56" height="56" loading="lazy" alt="" class="ritual-icon-img" />`,
+    kalash: `<img src="assets/icon-kalash.png" width="56" height="56" loading="lazy" alt="" class="ritual-icon-img" />`,
+    haldi: `<img src="assets/icon-haldi.png" width="56" height="56" loading="lazy" alt="" class="ritual-icon-img" />`,
+    garba: `<img src="assets/icon-garba.png" width="56" height="56" loading="lazy" alt="" class="ritual-icon-img" />`,
+    mandap: `<img src="assets/icon-mandap.png" width="56" height="56" loading="lazy" alt="" class="ritual-icon-img" />`
   };
 
   function escapeHtml(str) {
@@ -28,6 +32,13 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
+  }
+
+  function escapeICS(str) {
+    return String(str ?? "")
+      .replace(/\\/g, "\\\\")
+      .replace(/([,;])/g, "\\$1")
+      .replace(/\r?\n/g, "\\n");
   }
 
   function getCoupleNames() {
@@ -48,17 +59,17 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
       el.classList.remove("is-visible");
-    }, 2600);
+    }, 3200);
   }
 
   // ==========================================================================
   // RENDERING ALL SECTIONS
   // ==========================================================================
   function renderInvitation() {
-    // Simple text bindings
     const coupleNames = getCoupleNames();
     const monogram = getMonogram();
-    document.title = `${coupleNames} | Wedding Invitation`;
+    const dateSuffix = inviteData.dateRangeShort ? ` | ${inviteData.dateRangeShort}` : "";
+    document.title = `${coupleNames} | Wedding Invitation${dateSuffix}`;
 
     document.querySelectorAll("[data-bind]").forEach((el) => {
       const key = el.getAttribute("data-bind");
@@ -68,17 +79,28 @@
       } else if (key === "monogram") el.textContent = monogram;
       else if (key === "mantra") el.textContent = inviteData.mantra;
       else if (key === "prelude") el.textContent = inviteData.prelude;
+      else if (key === "dateRangeLong") el.textContent = inviteData.dateRangeLong || "";
       else if (key === "inviteLine") el.textContent = inviteData.inviteLine;
       else if (key === "coupleCaption") el.textContent = inviteData.coupleCaption;
       else if (key === "closingLine") el.textContent = inviteData.closingLine;
       else if (key === "rsvpNote") el.textContent = inviteData.rsvp?.note || "";
+      else if (key === "rsvpDeadline") {
+        el.textContent = inviteData.rsvp?.deadline || "";
+        el.style.display = inviteData.rsvp?.deadline ? "" : "none";
+      }
     });
 
-    // Couple Photo
     const photoEl = document.getElementById("couple-photo-img");
     if (photoEl && inviteData.couplePhoto) {
       photoEl.src = inviteData.couplePhoto;
       photoEl.alt = `${coupleNames} portrait`;
+    }
+
+    const rsvpSelect = document.getElementById("rsvp-attending");
+    if (rsvpSelect && Array.isArray(inviteData.rsvp?.options) && inviteData.rsvp.options.length > 0) {
+      rsvpSelect.innerHTML = inviteData.rsvp.options
+        .map((opt) => `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`)
+        .join("");
     }
 
     renderHeroDates();
@@ -95,7 +117,11 @@
       .map(
         (day) => `
       <a class="hero-date-pill" href="#day-card-${escapeHtml(day.id)}" data-jump-day="${escapeHtml(day.id)}">
-        <span class="hero-date-pill__date">✦ ${escapeHtml(day.dateDisplay)} ✦</span>
+        <span class="hero-date-pill__date">
+          <span class="date-orn" aria-hidden="true">✦</span>
+          <span class="date-text">${escapeHtml(day.dateDisplay)}</span>
+          <span class="date-orn" aria-hidden="true">✦</span>
+        </span>
         <span class="hero-date-pill__title">${escapeHtml(day.coverSummary)}</span>
         <span class="hero-date-pill__venue">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -151,7 +177,7 @@
         ${
           person.hometown
             ? `<div class="family-card__hometown">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/>
                   <circle cx="12" cy="10" r="3"/>
                 </svg>
@@ -170,7 +196,7 @@
     if (!tabsEl) return;
 
     const buttons = [
-      { id: "all", label: "All Celebrations" },
+      { id: "all", label: "All Days" },
       ...inviteData.days.map((d) => ({ id: d.id, label: d.tabLabel || d.dateDisplay }))
     ];
 
@@ -181,8 +207,7 @@
         type="button"
         class="day-tab-btn ${activeDayFilter === btn.id ? "is-active" : ""}"
         data-day-tab="${escapeHtml(btn.id)}"
-        role="tab"
-        aria-selected="${activeDayFilter === btn.id}"
+        aria-pressed="${activeDayFilter === btn.id}"
       >
         ${escapeHtml(btn.label)}
       </button>
@@ -205,10 +230,11 @@
     stackEl.classList.toggle("is-filtered-single", activeDayFilter !== "all");
 
     stackEl.innerHTML = inviteData.days
-      .map((day) => {
+      .map((day, idx) => {
         const isHidden = activeDayFilter !== "all" && activeDayFilter !== day.id;
         const venueObj = inviteData.venues.find((v) => v.id === day.venueId) || inviteData.venues[0];
         const mapHref = venueObj?.googleMapsUrl || "#sec-venues";
+        const dayBtnLabel = day.shortTitle ? `Add ${day.shortTitle} to Calendar` : `Add Day ${idx + 1} to Calendar`;
 
         const eventsHtml = day.events
           .map(
@@ -234,13 +260,17 @@
         return `
         <div id="day-card-${escapeHtml(day.id)}" class="day-card ${isHidden ? "is-hidden" : ""}">
           <div class="day-card__header">
-            <h3 class="day-card__date">✦ ${escapeHtml(day.dateDisplay)} ✦</h3>
+            <h3 class="day-card__date">
+              <span class="date-orn" aria-hidden="true">✦</span>
+              <span class="date-text">${escapeHtml(day.dateDisplay)}</span>
+              <span class="date-orn" aria-hidden="true">✦</span>
+            </h3>
             <a class="day-card__venue-link" href="${escapeHtml(mapHref)}" target="_blank" rel="noopener">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/>
                 <circle cx="12" cy="10" r="3"/>
               </svg>
-              <span>${escapeHtml(day.fullVenue)}</span>
+              <span>${escapeHtml(day.shortVenue || day.fullVenue)}</span>
             </a>
           </div>
           <div class="timeline-list">
@@ -248,7 +278,7 @@
           </div>
           <div class="day-card__footer">
             <button type="button" class="btn-outline" data-ics-day="${escapeHtml(day.id)}">
-              Add ${escapeHtml(day.dateDisplay)} to Calendar
+              ${escapeHtml(dayBtnLabel)}
             </button>
           </div>
         </div>
@@ -347,20 +377,10 @@
   }
 
   // ==========================================================================
-  // CALENDAR (.ICS) EXPORT
+  // CALENDAR (.ICS) EXPORT — UTC ISO SAFARI/iOS SAFE
   // ==========================================================================
-  function parseDayDateToICS(day, timeStr) {
-    // Attempts to parse dateDisplay like "10 FEBRUARY 2027" + time like "8:00 AM"
-    const parsedDate = new Date(`${day.dateDisplay} ${timeStr || "9:00 AM"}`);
-    if (Number.isNaN(parsedDate.getTime())) {
-      return "20270210T090000";
-    }
-    const yyyy = parsedDate.getFullYear();
-    const mm = String(parsedDate.getMonth() + 1).padStart(2, "0");
-    const dd = String(parsedDate.getDate()).padStart(2, "0");
-    const hh = String(parsedDate.getHours()).padStart(2, "0");
-    const min = String(parsedDate.getMinutes()).padStart(2, "0");
-    return `${yyyy}${mm}${dd}T${hh}${min}00`;
+  function toICSUTC(dateObj) {
+    return dateObj.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
   }
 
   function downloadICS(dayIdFilter = null) {
@@ -370,22 +390,24 @@
       : inviteData.days;
 
     const events = [];
+    const stamp = toICSUTC(new Date());
+
     daysToExport.forEach((day) => {
       day.events.forEach((ev, idx) => {
-        const start = parseDayDateToICS(day, ev.time);
-        const startHour = Number(start.slice(9, 11));
-        const endHour = String(Math.min(23, startHour + 2)).padStart(2, "0");
-        const end = `${start.slice(0, 9)}${endHour}${start.slice(11)}`;
+        const startObj = ev.startISO ? new Date(ev.startISO) : new Date(inviteData.weddingDateISO || "2027-02-10T09:00:00+05:30");
+        const safeStart = Number.isNaN(startObj.getTime()) ? new Date("2027-02-10T09:00:00+05:30") : startObj;
+        const endObj = new Date(safeStart.getTime() + (ev.durationMin || 120) * 60000);
+
         events.push(
           [
             "BEGIN:VEVENT",
             `UID:${day.id}-${idx}-${Date.now()}@parthdarshini.invite`,
-            `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").split(".")[0]}Z`,
-            `DTSTART:${start}`,
-            `DTEND:${end}`,
-            `SUMMARY:${couple}: ${ev.title}`,
-            `LOCATION:${day.fullVenue}`,
-            `DESCRIPTION:${ev.description || day.coverSummary}`,
+            `DTSTAMP:${stamp}`,
+            `DTSTART:${toICSUTC(safeStart)}`,
+            `DTEND:${toICSUTC(endObj)}`,
+            `SUMMARY:${escapeICS(`${couple}: ${ev.title}`)}`,
+            `LOCATION:${escapeICS(day.fullVenue)}`,
+            `DESCRIPTION:${escapeICS(ev.description || day.coverSummary)}`,
             "END:VEVENT"
           ].join("\r\n")
         );
@@ -414,7 +436,7 @@
   }
 
   // ==========================================================================
-  // FLOATING LOTUS PETALS & GOLD SHIMMER CANVAS
+  // FLOATING LOTUS PETALS & GOLD SHIMMER CANVAS (CALM FADE AFTER 60S)
   // ==========================================================================
   let petalsBurst = [];
 
@@ -427,6 +449,7 @@
     let width = 0;
     let height = 0;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const startedAt = Date.now();
 
     function resize() {
       width = window.innerWidth;
@@ -440,13 +463,13 @@
     window.addEventListener("resize", resize);
 
     const petalColors = [
-      "rgba(235, 162, 178, 0.62)",
-      "rgba(244, 198, 208, 0.68)",
-      "rgba(218, 176, 94, 0.48)",
-      "rgba(255, 244, 224, 0.72)"
+      "rgba(235, 162, 178, 0.58)",
+      "rgba(244, 198, 208, 0.62)",
+      "rgba(218, 176, 94, 0.44)",
+      "rgba(255, 244, 224, 0.68)"
     ];
 
-    const count = width < 600 ? 22 : 34;
+    const count = width < 600 ? 18 : 28;
     const particles = Array.from({ length: count }, () => createPetal(true));
 
     function createPetal(randomY = false) {
@@ -455,7 +478,7 @@
         isSparkle,
         x: Math.random() * width,
         y: randomY ? Math.random() * height : -24,
-        size: isSparkle ? 1.8 + Math.random() * 2.2 : 6.5 + Math.random() * 7.5,
+        size: isSparkle ? 1.8 + Math.random() * 2.1 : 6.2 + Math.random() * 7.2,
         speedY: isSparkle ? 0.28 + Math.random() * 0.45 : 0.45 + Math.random() * 0.85,
         speedX: -0.35 + Math.random() * 0.7,
         rot: Math.random() * Math.PI * 2,
@@ -463,14 +486,14 @@
         swayPhase: Math.random() * Math.PI * 2,
         tiltPhase: Math.random() * Math.PI * 2,
         color: isSparkle
-          ? "rgba(212, 168, 72, 0.62)"
+          ? "rgba(212, 168, 72, 0.58)"
           : petalColors[Math.floor(Math.random() * petalColors.length)]
       };
     }
 
-    function drawPetalShape(p) {
+    function drawPetalShape(p, ambientScale) {
       if (p.isSparkle) {
-        const pulse = 0.65 + 0.35 * Math.sin(p.swayPhase * 2);
+        const pulse = (0.65 + 0.35 * Math.sin(p.swayPhase * 2)) * ambientScale;
         ctx.globalAlpha = pulse;
         ctx.fillStyle = p.color;
         ctx.beginPath();
@@ -480,6 +503,7 @@
       }
 
       const scaleY = 0.55 + 0.45 * Math.abs(Math.sin(p.tiltPhase));
+      ctx.globalAlpha = ambientScale;
       ctx.scale(1, scaleY);
       ctx.fillStyle = p.color;
       ctx.beginPath();
@@ -491,6 +515,10 @@
 
     function draw() {
       ctx.clearRect(0, 0, width, height);
+
+      // Soften ambient petals gently after 60s so text stays calm; bursts stay vivid
+      const elapsed = Date.now() - startedAt;
+      const ambientAlpha = elapsed < 60000 ? 1 : Math.max(0.28, 1 - (elapsed - 60000) / 15000);
 
       const all = [...particles, ...petalsBurst];
       for (let i = all.length - 1; i >= 0; i--) {
@@ -504,7 +532,7 @@
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.rotate(p.rot);
-        drawPetalShape(p);
+        drawPetalShape(p, p.isBurst ? 1 : ambientAlpha);
         ctx.restore();
 
         if (p.isBurst) {
@@ -558,7 +586,7 @@
   }
 
   // ==========================================================================
-  // ROYAL CURTAIN REVEAL, MODALS, RSVP & SHARE
+  // ROYAL CURTAIN REVEAL, ACCESSIBLE MODALS, RSVP & SHARE
   // ==========================================================================
   function openEnvelope() {
     const overlay = document.getElementById("envelope-overlay");
@@ -575,21 +603,40 @@
     }, 700);
   }
 
-  function openModal(id) {
+  function openModal(id, triggerEl = null) {
     const modal = document.getElementById(id);
-    if (modal) modal.classList.add("is-open");
+    if (!modal) return;
+    lastModalTrigger = triggerEl || document.activeElement;
+    modal.classList.add("is-open");
+    document.body.classList.add("modal-open");
+    const firstField = modal.querySelector("input:not([type='hidden']):not([tabindex='-1']), select, textarea, button");
+    if (firstField) {
+      setTimeout(() => firstField.focus(), 60);
+    }
   }
 
   function closeModal(id) {
     const modal = document.getElementById(id);
-    if (modal) modal.classList.remove("is-open");
+    if (!modal) return;
+    modal.classList.remove("is-open");
+    document.body.classList.remove("modal-open");
+    if (lastModalTrigger && typeof lastModalTrigger.focus === "function") {
+      lastModalTrigger.focus();
+      lastModalTrigger = null;
+    }
+  }
+
+  function closeAllModals() {
+    document.querySelectorAll(".modal-backdrop.is-open").forEach((m) => closeModal(m.id));
   }
 
   async function shareInvitation() {
     const couple = getCoupleNames();
+    const whenText = inviteData.dateRangeShort || "Feb 10–11, 2027";
+    const whereText = inviteData.locationSummary || "Gujarat, India";
     const shareData = {
       title: `${couple} | Wedding Invitation`,
-      text: `${inviteData.mantra}\nYou are warmly invited to the wedding celebrations of ${couple} on 10–11 February 2027 in Gujarat, India!`,
+      text: `${couple} invite you to celebrate their wedding on ${whenText} in ${whereText}!`,
       url: window.location.href
     };
     if (navigator.share) {
@@ -611,54 +658,62 @@
   async function handleRSVPSubmit(e) {
     e.preventDefault();
     const form = e.target;
-    const name = document.getElementById("rsvp-name").value.trim();
-    const guests = document.getElementById("rsvp-guests").value;
-    const contact = document.getElementById("rsvp-contact")?.value.trim() || "";
+    const honeypot = (document.getElementById("rsvp-honeypot")?.value || "").trim();
+    if (honeypot) {
+      closeModal("rsvp-modal");
+      form.reset();
+      return;
+    }
+
+    const name = document.getElementById("rsvp-name").value.trim().slice(0, 100);
+    const guestsRaw = Number.parseInt(document.getElementById("rsvp-guests").value, 10);
+    const guests = Number.isNaN(guestsRaw) ? 1 : Math.min(25, Math.max(1, guestsRaw));
+    const contact = (document.getElementById("rsvp-contact")?.value || "").trim().slice(0, 100);
     const attending = document.getElementById("rsvp-attending").value;
-    const message = document.getElementById("rsvp-message").value.trim();
+    const dietary = (document.getElementById("rsvp-dietary")?.value || "").trim().slice(0, 140);
+    const message = (document.getElementById("rsvp-message")?.value || "").trim().slice(0, 500);
+
+    if (!name || !contact) {
+      showToast("Please enter your name and contact info.");
+      return;
+    }
 
     const couple = getCoupleNames();
     const lines = [
-      `${inviteData.mantra}`,
       `*Wedding RSVP for ${couple}*`,
       `Name: ${name}`,
       `Guests: ${guests}`,
+      `Contact: ${contact}`,
       `Attending: ${attending}`
     ];
-    if (contact) lines.push(`Contact: ${contact}`);
+    if (dietary) lines.push(`Dietary/Notes: ${dietary}`);
     if (message) lines.push(`Blessings: "${message}"`);
 
     const text = lines.join("\n");
     const waDigits = (inviteData.rsvp?.whatsappNumber || "").replace(/\D/g, "");
     const webhookUrl = (inviteData.rsvp?.webhookUrl || "").trim();
+    const submitBtn = document.getElementById("submit-rsvp-btn");
+    const originalBtnHtml = submitBtn ? submitBtn.innerHTML : "";
 
-    // 1. Submit to Netlify Forms automatically when hosted on Netlify
-    if (window.location.hostname && window.location.hostname.endsWith(".netlify.app")) {
-      try {
-        const formData = new FormData(form);
-        await fetch("/", {
-          method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: new URLSearchParams(formData).toString()
-        });
-      } catch {
-        // Non-Netlify static hosts ignore POST to /
-      }
-    }
-
-    // 2. Optional Formspree / Google Sheets Apps Script Webhook
+    let sent = !webhookUrl;
     if (webhookUrl) {
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = "<span>Sending RSVP...</span>";
+      }
       const payload = {
         card_label: inviteData.rsvp?.cardLabel || couple,
         guest_name: name,
         guest_count: guests,
         contact,
         attending,
-        message
+        dietary,
+        message,
+        bot_field: honeypot
       };
       const isAppsScript = webhookUrl.includes("script.google.com");
       try {
-        await fetch(webhookUrl, {
+        const res = await fetch(webhookUrl, {
           method: "POST",
           ...(isAppsScript
             ? {
@@ -670,9 +725,21 @@
               }),
           body: JSON.stringify(payload)
         });
+        sent = isAppsScript ? true : res.ok;
       } catch (err) {
         console.warn("Webhook RSVP error:", err);
+        sent = false;
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnHtml;
+        }
       }
+    }
+
+    if (!sent) {
+      showToast("Couldn't send RSVP. Please check your connection and try again.");
+      return;
     }
 
     closeModal("rsvp-modal");
@@ -708,7 +775,6 @@
 
     document.querySelectorAll(".reveal-on-scroll").forEach((el) => observer.observe(el));
 
-    // Active section highlight for floating dock
     const sections = ["sec-home", "sec-families", "sec-events", "sec-venues", "sec-rsvp"];
     const navLinks = document.querySelectorAll(".mobile-nav-link[data-nav]");
     const navObserver = new IntersectionObserver(
@@ -749,8 +815,8 @@
     document.getElementById("share-bottom-btn")?.addEventListener("click", shareInvitation);
     document.getElementById("save-all-ics-btn")?.addEventListener("click", () => downloadICS(null));
 
-    document.getElementById("open-rsvp-btn")?.addEventListener("click", () => openModal("rsvp-modal"));
-    document.getElementById("nav-rsvp-btn")?.addEventListener("click", () => openModal("rsvp-modal"));
+    document.getElementById("open-rsvp-btn")?.addEventListener("click", (e) => openModal("rsvp-modal", e.currentTarget));
+    document.getElementById("nav-rsvp-btn")?.addEventListener("click", (e) => openModal("rsvp-modal", e.currentTarget));
     document.getElementById("rsvp-form")?.addEventListener("submit", handleRSVPSubmit);
 
     document.querySelectorAll("[data-close-modal]").forEach((btn) => {
@@ -759,8 +825,12 @@
 
     document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
       backdrop.addEventListener("click", (e) => {
-        if (e.target === backdrop) backdrop.classList.remove("is-open");
+        if (e.target === backdrop) closeModal(backdrop.id);
       });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeAllModals();
     });
   }
 

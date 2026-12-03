@@ -10,15 +10,15 @@
   --bg-card-solid: #fffcf7;
   --gold-light: #e7cb82;
   --gold-main: #c49a45;
-  --gold-deep: #966f24;
+  --gold-deep: #825a14;
   --gold-border: rgba(196, 154, 69, 0.45);
   --gold-border-strong: rgba(196, 154, 69, 0.78);
   --lotus-blush: #e598aa;
   --lotus-deep: #c0687d;
-  --sage: #6c7a59;
+  --sage: #536143;
   --ink-primary: #3b261a;
-  --ink-secondary: #684d3b;
-  --ink-muted: #8b715f;
+  --ink-secondary: #5c4232;
+  --ink-muted: #735948;
   --shadow-soft: 0 16px 45px rgba(84, 55, 28, 0.08);
   --shadow-gold: 0 10px 30px rgba(173, 129, 44, 0.16);
   --radius-xl: 28px;
@@ -80,8 +80,13 @@ body.envelope-locked {
   height: 100dvh;
 }
 
+body.modal-open {
+  overflow: hidden;
+}
+
 img {
   max-width: 100%;
+  height: auto;
   display: block;
 }
 
@@ -189,6 +194,7 @@ body.cover-petals #petals-canvas {
 
 .envelope-floral {
   position: absolute;
+  height: auto;
   pointer-events: none;
   opacity: 0.84;
   z-index: 1;
@@ -241,9 +247,10 @@ body.cover-petals #petals-canvas {
 .envelope-mantra {
   font-family: var(--font-serif);
   font-variant-numeric: lining-nums;
-  font-size: 0.88rem;
+  font-size: clamp(0.75rem, 3vw, 0.9rem);
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: clamp(0.06em, 0.8vw, 0.16em);
+  white-space: nowrap;
   text-transform: uppercase;
   color: #7c5519;
   margin: 0 0 10px;
@@ -395,6 +402,7 @@ body.cover-petals #petals-canvas {
 /* Corner Floral Decorations */
 .corner-floral {
   position: absolute;
+  height: auto;
   pointer-events: none;
   mix-blend-mode: multiply;
   z-index: 1;
@@ -504,9 +512,10 @@ body.cover-petals #petals-canvas {
 
 .mantra-text {
   font-family: var(--font-serif);
-  font-size: 0.92rem;
+  font-size: clamp(0.75rem, 3vw, 0.92rem);
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: clamp(0.06em, 0.8vw, 0.16em);
+  white-space: nowrap;
   text-transform: uppercase;
   color: var(--gold-deep);
   margin: 0 0 6px;
@@ -592,13 +601,22 @@ body.cover-petals #petals-canvas {
 }
 
 .hero-date-pill__date {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.36em;
+  white-space: nowrap;
   font-family: var(--font-serif);
-  font-size: 1.05rem;
+  font-size: clamp(0.75rem, 3.5vw, 1.04rem);
   font-weight: 700;
-  letter-spacing: 0.11em;
+  letter-spacing: clamp(0.03em, 0.65vw, 0.1em);
   color: var(--gold-deep);
   margin-bottom: 4px;
+}
+
+.date-orn {
+  flex-shrink: 0;
+  font-size: 0.8em;
 }
 
 .hero-date-pill__title {
@@ -630,9 +648,9 @@ body.cover-petals #petals-canvas {
 }
 
 .countdown-label {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--gold-deep);
   margin: 0 0 10px;
@@ -662,9 +680,9 @@ body.cover-petals #petals-canvas {
 
 .countdown-unit__text {
   display: block;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-muted);
   margin-top: 4px;
@@ -697,9 +715,14 @@ body.cover-petals #petals-canvas {
 
 .btn-gold {
   border: none;
-  color: #fffdf8;
-  background: linear-gradient(135deg, #b5872f 0%, #d4ac58 52%, #9e7323 100%);
-  box-shadow: 0 8px 20px rgba(164, 121, 39, 0.28);
+  color: #fffcf5;
+  background: linear-gradient(135deg, #6b4616 0%, #9b6d24 52%, #724b17 100%);
+  box-shadow: 0 8px 20px rgba(92, 59, 16, 0.28);
+}
+
+.btn-gold:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
 }
 
 .btn-gold:active,
@@ -729,9 +752,9 @@ body.cover-petals #petals-canvas {
 }
 
 .section-eyebrow {
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--gold-deep);
   margin: 0 0 6px;
@@ -784,7 +807,7 @@ body.cover-petals #petals-canvas {
   object-position: center center;
 }
 
-/* Dreamy watercolor edge fade just like the PDF */
+/* Subtle bottom edge blend without washing out the couple */
 .portrait-image-wrap::after {
   content: "";
   position: absolute;
@@ -792,24 +815,25 @@ body.cover-petals #petals-canvas {
   pointer-events: none;
   z-index: 1;
   background:
-    linear-gradient(180deg, rgba(251, 246, 238, 0.25) 0%, transparent 16%, transparent 74%, rgba(251, 246, 238, 0.96) 100%);
+    linear-gradient(180deg, transparent 0%, transparent 86%, rgba(251, 246, 238, 0.72) 100%);
 }
 
 .portrait-lotus-accent {
   position: absolute;
-  bottom: -4px;
-  width: clamp(78px, 21vw, 118px);
+  bottom: 0;
+  height: auto;
+  width: clamp(68px, 18vw, 102px);
   pointer-events: none;
   z-index: 2;
-  opacity: 0.95;
+  opacity: 0.9;
 }
 
 .portrait-lotus-accent--left {
-  left: -6px;
+  left: 4px;
 }
 
 .portrait-lotus-accent--right {
-  right: -6px;
+  right: 4px;
   transform: scaleX(-1);
 }
 
@@ -858,9 +882,9 @@ body.cover-petals #petals-canvas {
   display: inline-block;
   padding: 0 6px 5px;
   border-bottom: 1px solid rgba(196, 154, 69, 0.45);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--gold-deep);
   margin-bottom: 10px;
@@ -938,32 +962,49 @@ body.cover-petals #petals-canvas {
 /* ==========================================================================
    WEDDING CELEBRATIONS TIMELINE
    ========================================================================== */
-.day-tabs {
+.day-tabs-wrap {
   display: flex;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px;
   margin-bottom: 22px;
 }
 
-.day-tab-btn {
-  min-height: 38px;
-  padding: 8px 16px;
-  border-radius: 10px;
+.day-tabs {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 4px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(244, 234, 219, 0.72);
   border: 1px solid var(--gold-border);
-  background: rgba(255, 252, 246, 0.85);
+}
+
+.day-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.day-tab-btn {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
   color: var(--ink-secondary);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   transition: all 0.22s ease;
 }
 
 .day-tab-btn.is-active {
-  background: linear-gradient(135deg, #b5872f 0%, #d4ac58 100%);
-  border-color: transparent;
-  color: #fffdf8;
-  box-shadow: 0 6px 16px rgba(164, 121, 39, 0.24);
+  background: linear-gradient(135deg, #6b4616 0%, #9b6d24 52%, #724b17 100%);
+  color: #fffcf5;
+  box-shadow: 0 4px 12px rgba(92, 59, 16, 0.24);
 }
 
 .day-schedule-stack {
@@ -999,19 +1040,24 @@ body.cover-petals #petals-canvas {
 }
 
 .day-card__date {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  white-space: nowrap;
   font-family: var(--font-serif);
-  font-size: 1.28rem;
+  font-size: clamp(0.86rem, 4.3vw, 1.24rem);
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: clamp(0.05em, 0.9vw, 0.13em);
   color: var(--gold-deep);
-  margin: 0 0 4px;
+  margin: 0 0 6px;
 }
 
 .day-card__venue-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
+  display: inline-block;
+  max-width: 100%;
+  line-height: 1.4;
+  text-wrap: balance;
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 1.04rem;
@@ -1019,55 +1065,92 @@ body.cover-petals #petals-canvas {
   text-decoration: none;
 }
 
+.day-card__venue-link svg {
+  display: inline-block;
+  vertical-align: -2px;
+  margin-right: 6px;
+}
+
 .day-card__venue-link:hover {
   color: var(--gold-deep);
   text-decoration: underline;
 }
 
-/* Timeline Events — Spacious 2-Column Mobile-Friendly Cards */
+/* Vertical Editorial Timeline (no nested bordered boxes) */
 .timeline-list {
+  --tl-icon: 52px;
+  --tl-pad-y: 12px;
+  --tl-pad-x: 4px;
+  --tl-gap: 8px;
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--tl-gap);
 }
 
 .timeline-item {
+  position: relative;
   display: grid;
-  grid-template-columns: 64px 1fr;
+  grid-template-columns: var(--tl-icon) 1fr;
   align-items: start;
   gap: 14px;
-  padding: 14px 14px;
-  border-radius: 18px;
-  background: rgba(255, 253, 249, 0.88);
-  border: 1px solid rgba(196, 154, 69, 0.28);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: var(--tl-pad-y) var(--tl-pad-x);
 }
 
-.timeline-item:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(140, 102, 42, 0.08);
+.timeline-item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--tl-pad-x) + var(--tl-icon) / 2);
+  transform: translateX(-50%);
+  top: calc(var(--tl-pad-y) + var(--tl-icon));
+  bottom: calc(-1 * (var(--tl-gap) + var(--tl-pad-y)));
+  width: 2px;
+  background: linear-gradient(180deg, rgba(154, 110, 32, 0.48) 0%, rgba(196, 154, 69, 0.32) 50%, rgba(154, 110, 32, 0.48) 100%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.timeline-item + .timeline-item {
+  border-top: 1px dashed rgba(196, 154, 69, 0.22);
 }
 
 .timeline-item__icon {
   position: relative;
-  width: 64px;
-  height: 64px;
+  z-index: 1;
+  width: var(--tl-icon);
+  height: var(--tl-icon);
   border-radius: 50%;
   display: grid;
   place-items: center;
-  padding: 7px;
-  background: radial-gradient(circle at 35% 30%, #fffef9 0%, #f8ebd1 100%);
+  padding: 6px;
+  background: radial-gradient(circle at 35% 30%, #fffef9 0%, #f5e5c4 100%);
   border: 1.5px solid var(--gold-border-strong);
   box-shadow:
-    0 6px 16px rgba(173, 129, 44, 0.14),
+    0 5px 14px rgba(130, 90, 20, 0.14),
     inset 0 1px 3px rgba(255, 255, 255, 0.9);
+}
+
+@media (min-width: 480px) {
+  .timeline-list {
+    --tl-icon: 60px;
+    --tl-pad-y: 14px;
+    --tl-pad-x: 6px;
+  }
+
+  .timeline-item {
+    gap: 16px;
+  }
+
+  .timeline-item__icon {
+    padding: 7px;
+  }
 }
 
 .ritual-icon-img {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  filter: contrast(1.1) brightness(0.92);
 }
 
 .timeline-item__body {
@@ -1168,9 +1251,9 @@ body.cover-petals #petals-canvas {
   display: inline-block;
   padding: 0 2px 4px;
   border-bottom: 1px solid rgba(196, 154, 69, 0.42);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--gold-deep);
   margin-bottom: 9px;
@@ -1231,10 +1314,10 @@ body.cover-petals #petals-canvas {
 
 .venue-btn--primary {
   grid-column: 1 / -1;
-  background: linear-gradient(135deg, #b5872f 0%, #d4ac58 100%);
-  color: #fffdf8;
+  background: linear-gradient(135deg, #6b4616 0%, #9b6d24 52%, #724b17 100%);
+  color: #fffcf5;
   border-color: transparent;
-  box-shadow: 0 6px 16px rgba(164, 121, 39, 0.22);
+  box-shadow: 0 6px 16px rgba(92, 59, 16, 0.24);
 }
 
 @media (min-width: 480px) {
@@ -1266,36 +1349,58 @@ body.cover-petals #petals-canvas {
   font-style: italic;
   font-size: clamp(1.18rem, 4vw, 1.4rem);
   color: var(--ink-primary);
-  margin: 0 0 8px;
+  margin: 0 0 10px;
+}
+
+.rsvp-deadline {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--gold-deep);
+  background: rgba(231, 203, 130, 0.25);
+  border: 1px solid var(--gold-border);
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin: 0 auto 12px;
 }
 
 .rsvp-note {
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   color: var(--ink-muted);
-  max-width: 400px;
+  max-width: 420px;
   margin: 0 auto 20px;
 }
 
 /* ==========================================================================
-   STICKY MOBILE BOTTOM NAVIGATION
+   STICKY APPLE LIQUID GLASS BOTTOM NAVIGATION
    ========================================================================== */
 .mobile-bottom-nav {
   position: fixed;
   left: 50%;
-  bottom: calc(12px + var(--safe-bottom));
+  bottom: calc(10px + var(--safe-bottom));
   transform: translateX(-50%);
   z-index: 45;
   display: flex;
   align-items: center;
-  gap: 2px;
-  padding: 6px 8px;
-  width: min(calc(100% - 16px), 520px);
+  gap: 3px;
+  padding: 5px 6px;
+  width: min(calc(100% - 14px), 520px);
   border-radius: 999px;
-  background: rgba(59, 38, 26, 0.92);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(231, 203, 130, 0.35);
-  box-shadow: 0 14px 36px rgba(34, 20, 10, 0.28);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 253, 249, 0.56) 0%,
+    rgba(252, 246, 234, 0.34) 55%,
+    rgba(255, 251, 244, 0.48) 100%
+  );
+  backdrop-filter: blur(22px) saturate(185%) brightness(1.05);
+  -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.05);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -1.5px 2px rgba(176, 132, 48, 0.16),
+    0 12px 34px rgba(59, 38, 26, 0.14),
+    0 0 0 0.75px rgba(196, 154, 69, 0.36);
 }
 
 .mobile-nav-link {
@@ -1308,26 +1413,36 @@ body.cover-petals #petals-canvas {
   gap: 2px;
   padding: 6px 2px;
   border-radius: 999px;
-  color: rgba(255, 248, 234, 0.78);
+  color: var(--ink-primary);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
   text-decoration: none;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   border: none;
   background: transparent;
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .mobile-nav-link svg {
-  width: 17px;
-  height: 17px;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
 }
 
-.mobile-nav-link.is-active,
 .mobile-nav-link:hover {
-  background: rgba(212, 172, 88, 0.22);
-  color: #f6df9d;
+  background: rgba(255, 255, 255, 0.44);
+  color: var(--ink-primary);
+}
+
+.mobile-nav-link.is-active {
+  background: linear-gradient(180deg, rgba(150, 102, 30, 0.86) 0%, rgba(107, 70, 22, 0.92) 100%);
+  color: #fffcf5;
+  text-shadow: none;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 248, 224, 0.55),
+    0 4px 12px rgba(92, 59, 16, 0.22);
 }
 
 /* ==========================================================================
@@ -1396,6 +1511,13 @@ body.cover-petals #petals-canvas {
   margin: 0;
 }
 
+.modal-deadline {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--gold-deep);
+  margin: 2px 0 0;
+}
+
 .modal-close-btn {
   width: 36px;
   height: 36px;
@@ -1444,7 +1566,7 @@ body.cover-petals #petals-canvas {
 
 .field-label {
   display: block;
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   font-weight: 600;
   color: var(--ink-secondary);
   margin-bottom: 4px;
@@ -1583,9 +1705,23 @@ body.cover-petals #petals-canvas {
    LAPTOP / MAC DESKTOP EDITORIAL LAYOUT (>= 960px)
    ========================================================================== */
 @media (min-width: 960px) {
+  body {
+    background:
+      radial-gradient(circle at 18% 12%, rgba(212, 182, 134, 0.22) 0%, transparent 45%),
+      radial-gradient(circle at 82% 85%, rgba(196, 154, 69, 0.16) 0%, transparent 45%),
+      linear-gradient(180deg, #eadfcd 0%, #e4d6c0 50%, #ede3d3 100%);
+  }
+
+  .royal-sheet {
+    box-shadow:
+      0 32px 96px rgba(59, 38, 26, 0.16),
+      inset 0 0 0 6px rgba(255, 252, 247, 0.7),
+      inset 0 0 0 7px rgba(196, 154, 69, 0.28);
+  }
+
   .mobile-bottom-nav {
     width: auto;
-    min-width: 460px;
+    min-width: 480px;
     gap: 6px;
     padding: 7px 12px;
   }
@@ -1594,7 +1730,7 @@ body.cover-petals #petals-canvas {
     flex-direction: row;
     gap: 6px;
     padding: 8px 14px;
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     white-space: nowrap;
   }
 

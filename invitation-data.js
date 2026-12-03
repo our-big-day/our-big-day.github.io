@@ -1,11 +1,14 @@
 /**
  * ============================================================================
- *  PARTH & DARSHINI | E-WEDDING INVITATION CONFIGURATION
+ *  PARTH & DARSHINI | E-WEDDING INVITATION CONFIGURATION (V2)
  * ============================================================================
  */
 window.DEFAULT_INVITATION_DATA = {
   mantra: "|| Shree Ganeshaya Namah ||",
   prelude: "Together with our families",
+  dateRangeShort: "Feb 10–11, 2027",
+  dateRangeLong: "10 – 11 February 2027 • Gujarat, India",
+  locationSummary: "Zanda & Bayad, Gujarat",
   groom: {
     firstName: "Parth",
     fullName: "Parth",
@@ -30,10 +33,16 @@ window.DEFAULT_INVITATION_DATA = {
   rsvp: {
     enabled: true,
     cardLabel: "Parth Side",
-    whatsappNumber: "", // e.g. "919876543210" (country code + digits, no +)
-    webhookUrl: "https://script.google.com/macros/s/AKfycbxTNXv-LIH5F8P0XWduaLTmvEX6SLCJtRJFCdnDYIMDQ74eTO8UAP4jHCR3ugON7Jw-MA/exec",     // Google Apps Script URL for spreadsheet RSVPs
-    deadline: "Kindly RSVP by January 20, 2027",
-    note: "Please let us know which celebrations you will grace with your presence."
+    whatsappNumber: "", // Optional: country code + digits, no +
+    webhookUrl: "https://script.google.com/macros/s/AKfycbxTNXv-LIH5F8P0XWduaLTmvEX6SLCJtRJFCdnDYIMDQ74eTO8UAP4jHCR3ugON7Jw-MA/exec",
+    deadline: "Kindly RSVP by January 15, 2027",
+    note: "Please let us know which celebrations you will grace with your presence.",
+    options: [
+      "Both Days (Feb 10 & Feb 11)",
+      "Day 1 Only (Feb 10, Zanda)",
+      "Day 2 Only (Feb 11, Hotel Vrundavan)",
+      "Sending Blessings from Afar"
+    ]
   },
   venues: [
     {
@@ -62,7 +71,8 @@ window.DEFAULT_INVITATION_DATA = {
   days: [
     {
       id: "day1",
-      tabLabel: "Feb 10 • Pre-Wedding",
+      shortTitle: "Day 1",
+      tabLabel: "Feb 10 · Rituals",
       dateDisplay: "10 FEBRUARY 2027",
       dayOfWeek: "Wednesday",
       venueId: "zanda",
@@ -72,6 +82,8 @@ window.DEFAULT_INVITATION_DATA = {
       events: [
         {
           time: "8:00 AM",
+          startISO: "2027-02-10T08:00:00+05:30",
+          durationMin: 120,
           title: "Ganesh Sthapana",
           icon: "ganesha",
           attire: "Traditional Morning Wear",
@@ -79,6 +91,8 @@ window.DEFAULT_INVITATION_DATA = {
         },
         {
           time: "11:00 AM",
+          startISO: "2027-02-10T11:00:00+05:30",
+          durationMin: 120,
           title: "Mameru Puja",
           icon: "kalash",
           attire: "Festive Ethnic",
@@ -86,6 +100,8 @@ window.DEFAULT_INVITATION_DATA = {
         },
         {
           time: "5:00 PM",
+          startISO: "2027-02-10T17:00:00+05:30",
+          durationMin: 120,
           title: "Haldi",
           icon: "haldi",
           attire: "Shades of Yellow & Ivory",
@@ -93,6 +109,8 @@ window.DEFAULT_INVITATION_DATA = {
         },
         {
           time: "8:00 PM",
+          startISO: "2027-02-10T20:00:00+05:30",
+          durationMin: 180,
           title: "Garba",
           icon: "garba",
           attire: "Chaniya Choli & Kediyu",
@@ -102,16 +120,19 @@ window.DEFAULT_INVITATION_DATA = {
     },
     {
       id: "day2",
-      tabLabel: "Feb 11 • Wedding",
+      shortTitle: "Day 2",
+      tabLabel: "Feb 11 · Wedding",
       dateDisplay: "11 FEBRUARY 2027",
       dayOfWeek: "Thursday",
       venueId: "vrundavan",
-      shortVenue: "Hotel Vrundavan, Bayad, Gujarat, India",
+      shortVenue: "Hotel Vrundavan, Bayad",
       fullVenue: "Hotel Vrundavan, Bayad, Gujarat, India",
       coverSummary: "Wedding Ceremony",
       events: [
         {
           time: "9:00 AM",
+          startISO: "2027-02-11T09:00:00+05:30",
+          durationMin: 180,
           title: "Wedding Ceremony",
           icon: "mandap",
           attire: "Royal Traditional Indian",
