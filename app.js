@@ -463,30 +463,42 @@
     window.addEventListener("resize", resize);
 
     const petalColors = [
-      "rgba(235, 162, 178, 0.58)",
-      "rgba(244, 198, 208, 0.62)",
-      "rgba(218, 176, 94, 0.44)",
-      "rgba(255, 244, 224, 0.68)"
+      "rgba(232, 148, 168, 0.52)",
+      "rgba(244, 194, 206, 0.56)",
+      "rgba(214, 170, 84, 0.42)",
+      "rgba(255, 238, 212, 0.58)"
     ];
 
-    const count = width < 600 ? 18 : 28;
-    const particles = Array.from({ length: count }, () => createPetal(true));
+    const coverLimit = width < 600 ? 18 : 28;
+    const detailsLimit = width < 600 ? 40 : 68;
+    const particles = Array.from({ length: detailsLimit }, () => createPetal(true));
+
+    function pickPetalX() {
+      const onCover = document.body.classList.contains("cover-petals");
+      if (!onCover && width >= 780 && Math.random() < 0.74) {
+        const margin = Math.max(80, (width - 920) * 0.5 + 32);
+        return Math.random() < 0.5
+          ? Math.random() * margin
+          : width - Math.random() * margin;
+      }
+      return Math.random() * width;
+    }
 
     function createPetal(randomY = false) {
-      const isSparkle = Math.random() < 0.28;
+      const isSparkle = Math.random() < 0.22;
       return {
         isSparkle,
-        x: Math.random() * width,
+        x: pickPetalX(),
         y: randomY ? Math.random() * height : -24,
-        size: isSparkle ? 1.8 + Math.random() * 2.1 : 6.2 + Math.random() * 7.2,
-        speedY: isSparkle ? 0.28 + Math.random() * 0.45 : 0.45 + Math.random() * 0.85,
+        size: isSparkle ? 1.8 + Math.random() * 2.1 : 6.4 + Math.random() * 7.2,
+        speedY: isSparkle ? 0.28 + Math.random() * 0.45 : 0.46 + Math.random() * 0.85,
         speedX: -0.35 + Math.random() * 0.7,
         rot: Math.random() * Math.PI * 2,
         rotSpeed: (Math.random() - 0.5) * 0.03,
         swayPhase: Math.random() * Math.PI * 2,
         tiltPhase: Math.random() * Math.PI * 2,
         color: isSparkle
-          ? "rgba(212, 168, 72, 0.58)"
+          ? "rgba(212, 168, 72, 0.56)"
           : petalColors[Math.floor(Math.random() * petalColors.length)]
       };
     }
@@ -516,11 +528,16 @@
     function draw() {
       ctx.clearRect(0, 0, width, height);
 
-      // Soften ambient petals gently after 60s so text stays calm; bursts stay vivid
+      const onCover = document.body.classList.contains("cover-petals");
+      const activeAmbient = onCover ? particles.slice(0, coverLimit) : particles;
       const elapsed = Date.now() - startedAt;
-      const ambientAlpha = elapsed < 60000 ? 1 : Math.max(0.28, 1 - (elapsed - 60000) / 15000);
+      const ambientAlpha = onCover
+        ? 0.78
+        : elapsed < 90000
+          ? 1
+          : Math.max(0.78, 1 - (elapsed - 90000) / 15000);
 
-      const all = [...particles, ...petalsBurst];
+      const all = [...activeAmbient, ...petalsBurst];
       for (let i = all.length - 1; i >= 0; i--) {
         const p = all[i];
         p.swayPhase += 0.022;
