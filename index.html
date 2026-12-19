@@ -23,30 +23,108 @@
   <meta name="twitter:image" content="https://our-big-day.github.io/assets/couple-portrait.jpg" />
 
   <!-- Luxury Editorial Typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css?v=arch1">
 </head>
-<body class="envelope-locked cover-petals">
+<body class="envelope-locked">
+  <!-- One master drawing for both pieces of stationery. -->
+  <svg width="0" height="0" class="engraving" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10H21M8 3V7M16 3V7"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 6"/></symbol>
+      <symbol id="i-out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6H18V18"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 16V2m-5 5 5-5 5 5M5 11H3v10h18V11h-2"/></symbol>
+      <linearGradient id="foil" x2="1" y2=".2">
+        <stop stop-color="#825a14"/><stop offset=".23" stop-color="#e7cb82"/>
+        <stop offset=".45" stop-color="#c49a45"/><stop offset=".65" stop-color="#825a14"/>
+        <stop offset=".84" stop-color="#e7cb82"/><stop offset="1" stop-color="#c49a45"/>
+      </linearGradient>
+      <g id="blossom" fill="#fffcf7" stroke="#c49a45" stroke-width="1.1" stroke-linejoin="round">
+        <path d="M0 2Q-11-8 0-20Q11-8 0 2Z" fill="#e598aa" fill-opacity=".43"/>
+        <path d="M-5-9Q-8-13-15-13Q-14 0 0 3Q14 0 15-13Q8-13 5-9Q6-4 0 2Q-6-4-5-9Z"/>
+        <path d="M-12-5Q-17-7-22-5Q-14 6 0 3Q14 6 22-5Q17-7 12-5Q9 1 0 3Q-9 1-12-5Z" fill="#f4eadb"/>
+        <circle cy="6" r="1.5" fill="#c49a45"/>
+      </g>
+      <g id="pendant" stroke="#c49a45" fill="none" stroke-width="1.15">
+        <path d="M0 0V45" stroke-dasharray=".7 3.3" stroke-linecap="round" stroke-width="1.6"/>
+        <circle cy="17" r="2.3" fill="#f4eadb"/>
+        <path d="M0 26l3 5-3 5-3-5Z" fill="#e7cb82"/>
+        <use href="#blossom" transform="translate(0 45) scale(.52 -.52)"/>
+        <path d="M0 56q-6 9 0 10q6-1 0-10Z" fill="#e598aa" fill-opacity=".55"/>
+      </g>
+      <g id="jewel">
+        <path d="M0-95V-40M0 40V95" stroke="#c49a45" stroke-width="1.6" stroke-dasharray="1 5" stroke-linecap="round"/>
+        <path d="M0-62L3-56 0-50-3-56ZM0 62L3 56 0 50-3 56Z" fill="#c49a45"/>
+        <path d="M0-45C-2-26-12-24-8-8C-20-19-7-30 0-45ZM0-45C2-26 12-24 8-8C20-19 7-30 0-45Z" fill="#e7cb82" fill-opacity=".4" stroke="#c49a45"/>
+        <path d="M0 45C-2 26-12 24-8 8C-20 19-7 30 0 45ZM0 45C2 26 12 24 8 8C20 19 7 30 0 45Z" fill="#e7cb82" fill-opacity=".4" stroke="#c49a45"/>
+        <path d="M0-22Q-6-7-15 0Q-6 7 0 22Q6 7 15 0Q6-7 0-22Z" fill="#fffcf7" stroke="#c49a45" stroke-width="1.25"/>
+        <path d="M0-12Q-12 0 0 12Q12 0 0-12Z" fill="#e598aa" fill-opacity=".45" stroke="#c49a45"/>
+        <circle r="2.5" fill="#825a14"/>
+      </g>
+      <path id="cusp" d="M8 182C8 171 1 151 27 133C12 101 36 75 67 74C65 49 91 34 121 39C141 13 175 38 200 9C225 38 259 13 279 39C309 34 335 49 333 74C364 75 388 101 373 133C399 151 392 171 392 182"/>
+      <g id="arch-head">
+        <g fill="none" stroke="url(#foil)">
+          <use href="#cusp" stroke-width="1.1"/>
+          <use href="#cusp" transform="translate(4 3.64) scale(.98)" stroke-width="2.2"/>
+          <use href="#cusp" transform="translate(8 7.28) scale(.96)" stroke-dasharray="1 3.2" stroke-linecap="round" stroke-width="1.5"/>
+        </g>
+        <use href="#blossom" transform="translate(200 20) scale(.83)"/>
+        <use href="#pendant" transform="translate(67 82) scale(.78)"/>
+        <use href="#pendant" transform="translate(333 82) scale(.78)"/>
+        <use href="#pendant" transform="translate(121 47) scale(.52)"/>
+        <use href="#pendant" transform="translate(279 47) scale(.52)"/>
+        <use href="#pendant" transform="translate(28 139) scale(.6)"/>
+        <use href="#pendant" transform="translate(372 139) scale(.6)"/>
+      </g>
+      <g id="rosette-leaf" fill="none" stroke="#c49a45" stroke-width="1.25">
+        <path d="M0-54 Q-58-133 0-194 Q58-133 0-54ZM0-81 Q-40-135 0-179 Q40-135 0-81Z"/>
+        <path d="M0-207Q-50-255 0-305Q50-255 0-207ZM0-214Q-30-257 0-278Q30-257 0-214Z"/>
+        <path d="M0-311C-74-352-44-396 0-455C44-396 74-352 0-311ZM0-320C-58-358-38-390 0-436C38-390 58-358 0-320Z"/>
+        <use href="#blossom" transform="translate(0 -350) scale(1.6)"/>
+        <circle cy="-300" r="4"/><circle cy="-412" r="4"/>
+        <path d="M0-460l5 9-5 9-5-9Z" fill="#c49a45"/>
+      </g>
+      <g id="quarter">
+        <use href="#rosette-leaf"/><use href="#rosette-leaf" transform="rotate(15)"/>
+        <use href="#rosette-leaf" transform="rotate(30)"/><use href="#rosette-leaf" transform="rotate(45)"/>
+        <use href="#rosette-leaf" transform="rotate(60)"/><use href="#rosette-leaf" transform="rotate(75)"/>
+      </g>
+      <g id="rosette" fill="none" stroke="#c49a45">
+        <circle r="199" stroke-width="4"/><circle r="206" stroke-dasharray="2 4" stroke-width="3"/>
+        <circle r="311" stroke-width="3"/><circle r="304" stroke-width="2" stroke-dasharray="2 6"/>
+        <circle r="470" stroke-dasharray="1 7" stroke-linecap="round" stroke-width="4"/>
+        <use href="#quarter"/><use href="#quarter" transform="rotate(90)"/>
+        <use href="#quarter" transform="rotate(180)"/><use href="#quarter" transform="rotate(270)"/>
+      </g>
+    </defs>
+  </svg>
   <!-- Floating Petals & Shimmer Particle Layer -->
+  <canvas id="falling-petals" aria-hidden="true"></canvas>
   <canvas id="petals-canvas" aria-hidden="true"></canvas>
 
   <!-- ======================================================================
        ROYAL WAX-SEAL ENVELOPE ENTRANCE
        ====================================================================== -->
   <div id="envelope-overlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-label="Wedding Invitation Cover">
-    <div class="envelope-curtain envelope-curtain--left" aria-hidden="true"></div>
-    <div class="envelope-curtain envelope-curtain--right" aria-hidden="true"></div>
+    <div class="envelope-curtain envelope-curtain--left" aria-hidden="true"><svg viewBox="-480 -480 960 960"><use href="#rosette"/></svg></div>
+    <div class="envelope-curtain envelope-curtain--right" aria-hidden="true"><svg viewBox="-480 -480 960 960"><use href="#rosette"/></svg></div>
     <div class="envelope-card">
+      <div class="gilding" aria-hidden="true">
+        <svg class="arch-head" viewBox="0 0 400 182" preserveAspectRatio="none"><use href="#arch-head"/></svg>
+        <div class="rail left"><svg viewBox="-16 -96 32 192"><use href="#jewel"/></svg></div>
+        <div class="rail right"><svg viewBox="-16 -96 32 192"><use href="#jewel"/></svg></div>
+        <svg class="flower-foot" viewBox="-24 -22 48 32"><use href="#blossom"/></svg>
+      </div>
+
       <img src="assets/floral-jasmine.png" width="560" height="560" alt="" class="envelope-floral envelope-floral--tl" />
       <img src="assets/floral-jasmine.png" width="560" height="560" alt="" class="envelope-floral envelope-floral--tr" />
       <img src="assets/floral-lotus.png" width="560" height="560" alt="" class="envelope-floral envelope-floral--bl" />
       <img src="assets/floral-lotus.png" width="560" height="560" alt="" class="envelope-floral envelope-floral--br" />
 
-      <div class="envelope-ganesha" aria-hidden="true">
-        <img src="assets/ganesha-crest.png" width="384" height="384" alt="" />
+      <div class="envelope-ganesha">
+        <img src="assets/ganesha-crest.png" width="384" height="384" alt="Lord Ganesha" />
       </div>
 
       <p class="envelope-mantra" data-bind="mantra">|| Shree Ganeshaya Namah ||</p>
@@ -55,7 +133,7 @@
         <span class="script-amp">&amp;</span>
         <span class="script-line">Darshini</span>
       </h1>
-      <p class="envelope-date" data-bind="dateRangeLong">10 – 11 February 2027 &bull; Gujarat, India</p>
+      <p class="envelope-date" data-bind="dateRangeLong">10 – 11 February 2027 • Gujarat, India</p>
 
       <div class="envelope-lotus-divider" aria-hidden="true">
         <svg viewBox="0 0 120 26" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
@@ -70,6 +148,7 @@
 
       <button id="open-envelope-btn" class="wax-seal-btn" type="button" aria-label="Open wedding invitation">
         <span class="wax-seal-cta">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
           <span>Open Invitation</span>
         </span>
       </button>
@@ -78,52 +157,158 @@
     </div>
   </div>
 
-  <!-- ======================================================================
-       MAIN ROYAL INVITATION SHEET
-       ====================================================================== -->
-  <main class="invite-shell">
-    <article class="royal-sheet">
-      <!-- Watercolor Corner Botanicals -->
-      <img src="assets/floral-jasmine.png" width="560" height="560" loading="lazy" alt="" class="corner-floral corner-floral--top-left" aria-hidden="true" />
-      <img src="assets/floral-jasmine.png" width="560" height="560" loading="lazy" alt="" class="corner-floral corner-floral--top-right" aria-hidden="true" />
-      <img src="assets/floral-lotus.png" width="560" height="560" loading="lazy" alt="" class="corner-floral corner-floral--bottom-left" aria-hidden="true" />
-      <img src="assets/floral-lotus.png" width="560" height="560" loading="lazy" alt="" class="corner-floral corner-floral--bottom-right" aria-hidden="true" />
+  <main class="invite-shell" hidden inert>
+    <section id="sec-home" class="royal-sheet sheet intro" aria-labelledby="names">
+      <div class="portrait">
+        <img id="couple-photo-img" class="photo" src="assets/couple-portrait.jpg" alt="Parth and Darshini">
+        <svg class="frame" viewBox="0 0 258 271" aria-hidden="true">
+          <defs>
+            <!-- The stems follow the outside of the portrait's gold border. -->
+            <linearGradient id="petal-wash" x1="0" y1="0" x2="0" y2="1">
+              <stop stop-color="#e598aa"/><stop offset=".5" stop-color="#fae2df"/><stop offset="1" stop-color="#fffcf7"/>
+            </linearGradient>
+            <g id="lotus-corner" stroke="#bd903e" stroke-linejoin="round" stroke-linecap="round" stroke-width=".95" fill="none">
+              <path d="M2 262C-19 248-7 225-2 217Q2 208-3 190M-6 241Q-11 234-17 231M-5 256C-21 249-25 258-19 261Q-15 263-15 259"/>
+              <path d="M3 268C25 285 46 267 65 274Q73 277 83 273M23 275Q37 288 47 278M56 273Q61 271 63 267"/>
+              <g fill="#e7cb82">
+                <path d="M-6 233Q-18 218-12 209Q-6 215-6 233ZM-7 225Q-20 221-19 214Q-11 217-7 225Z"/>
+                <path d="M-5 243Q6 225-1 219Q-5 232-5 243ZM-3 252Q-16 242-19 244Q-16 253-3 252Z"/>
+                <path d="M26 276Q40 267 49 268Q41 276 26 276ZM46 274Q58 275 62 282Q50 282 46 274Z"/>
+              </g>
+              <g fill="url(#petal-wash)">
+                <path d="M-3 196Q-10 190-4 180Q3 190-3 196ZM-17 231Q-26 230-26 222Q-17 224-17 231Z"/>
+                <path d="M69 275Q75 267 83 272Q77 279 69 275Z"/>
+              </g>
+              <g fill="#c49a45" stroke="none">
+                <circle cx="-4" cy="175" r="1.6"/><circle cx="-17" cy="199" r="1.6"/>
+                <circle cx="-16" cy="203" r="1"/><circle cx="-15" cy="259" r="1.3"/>
+                <circle cx="88" cy="272.5" r="1.5"/><circle cx="93" cy="272.5" r=".9"/>
+                <circle cx="47" cy="278" r="1.5"/><circle cx="63" cy="267" r="1.2"/>
+              </g>
+              <g transform="translate(4 267) rotate(-30)">
+                <path fill="#fffcf7" d="M0 2C-19 3-23-12-24-17Q-16-17-10-13L-12-24Q-6-23 0-16Q6-23 12-24L10-13Q16-17 24-17C23-12 19 3 0 2Z"/>
+                <path fill="url(#petal-wash)" d="M0 0Q-15-13 0-30Q15-13 0 0Z"/>
+                <path fill="#fff1e8" d="M0 1Q-16 0-18-19Q-1-14 0 1Q1-14 18-19Q16 0 0 1Z"/>
+                <path fill="url(#petal-wash)" d="M0 1Q-21 7-27-7Q-12-9 0 1Q12-9 27-7Q21 7 0 1Z"/>
+                <path d="M0-21V-7M0 2Q-11 10-17 6M0 2Q11 10 17 6" stroke-width=".65"/>
+                <ellipse cy="3" rx="3.3" ry="2" fill="#e7cb82"/>
+                <circle cy="9" r="1.7" fill="#e598aa"/>
+              </g>
+            </g>
+            <path id="portrait-arch" d="M8 265V101 Q6 79 24 73 Q23 48 51 46 Q59 25 85 27 Q114 24 129 7 Q144 24 173 27 Q199 25 207 46 Q235 48 234 73 Q252 79 250 101V265Z"/>
+            <clipPath id="gate" clipPathUnits="objectBoundingBox">
+              <use href="#portrait-arch" transform="scale(0.003875968992248062 0.0036900369003690036)"/>
+            </clipPath>
+          </defs>
+          <use href="#portrait-arch" stroke="url(#foil)" stroke-width="1.8" fill="none"/>
+          <use href="#portrait-arch" transform="translate(-5.16 -5.44) scale(1.04)" stroke="#c49a45" stroke-width=".9" fill="none"/>
+          <use href="#lotus-corner"/>
+          <use href="#lotus-corner" transform="translate(258 0) scale(-1 1)"/>
+        </svg>
+      </div>
+      <div class="invitation-copy">
+        <p class="kicker" data-bind="prelude">Together with our families</p>
+        <h2 tabindex="-1" id="names">Parth <i>&amp;</i> Darshini</h2>
+        <p class="line">We invite you to join us for our wedding ceremony.</p>
+        <div class="rule"><svg class="flower" viewBox="-24 -21 48 30"><use href="#blossom"/></svg></div>
+        <div class="when"><span>Thursday</span><strong>11</strong><span>February 2027</span></div>
+        <p class="venue"></p>
+        <p class="time"></p>
+        <div class="buttons">
+          <a class="outline" id="directions" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Directions</a>
+          <button class="gold" id="save-wedding"><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg> Save the date</button>
+        </div>
+        <a class="all" href="#sec-events">All celebrations · 10–11 February <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </section>
 
-      <!-- 1. HERO JHAROKHA INVITATION COVER -->
-      <section id="sec-home" class="section-block hero-section">
-        <div class="jharokha-frame reveal-on-scroll">
-          <div class="hero-ganesha-wrap" aria-hidden="true">
-            <img src="assets/ganesha-crest.png" width="384" height="384" alt="" />
+    <section id="sec-families" class="royal-sheet sheet family" aria-labelledby="family-title">
+      <p class="kicker">With blessings &amp; love</p>
+      <h2 id="family-title">Our Families</h2>
+      <div class="rule"><svg class="flower" viewBox="-24 -21 48 30"><use href="#blossom"/></svg></div>
+      <div id="families-grid" class="families-grid"></div>
+      <p class="family-caption" data-bind="coupleCaption"></p>
+    </section>
+
+    <section id="sec-events" class="royal-sheet sheet event" aria-labelledby="celebrations-title">
+      <p class="kicker">February 2027</p>
+      <h2 id="celebrations-title">Celebrations</h2>
+      <div id="day-tabs" class="days" role="group" aria-label="Select a celebration date"></div>
+      <div id="program" aria-live="polite"></div>
+      <div class="other-days">
+        <button id="show-all" aria-controls="program">View both days</button>
+        <button id="save-all-ics-btn">Save both days</button>
+      </div>
+    </section>
+
+    <section id="sec-venues" class="royal-sheet sheet venues" aria-labelledby="venue-title">
+      <p class="kicker">Zanda &amp; Bayad</p>
+      <h2 id="venue-title">Wedding Venues</h2>
+      <div class="rule"><svg class="flower" viewBox="-24 -21 48 30"><use href="#blossom"/></svg></div>
+      <div id="venues-stack" class="venues-stack"></div>
+    </section>
+
+    <section id="sec-rsvp" class="royal-sheet sheet reply" aria-labelledby="reply-title">
+      <div class="reply-content">
+        <p id="step" class="kicker" aria-live="polite">Step 1 of 2</p>
+        <h2 id="reply-title">RSVP</h2>
+        <p class="line" data-bind="rsvpDeadline"></p>
+        <div class="rule"><svg class="flower" viewBox="-24 -21 48 30"><use href="#blossom"/></svg></div>
+        <div id="choose-days">
+          <h3 tabindex="-1" id="attending-title">Which days will you join us?</h3>
+          <p class="helper">Choose one or both days.</p>
+          <div id="day-options" role="group" aria-labelledby="attending-title"></div>
+          <button id="continue" class="gold" disabled><span>Choose a date to continue</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button id="afar" class="afar">Send blessings from afar</button>
+        </div>
+        <form id="rsvp-form" hidden>
+          <h3 id="details-heading" tabindex="-1">Your details</h3>
+          <p id="selection"></p>
+          <button id="edit-days" type="button">Change dates</button>
+        <p style="display:none;" aria-hidden="true">
+          <label>Leave blank: <input id="rsvp-honeypot" name="bot_field" type="text" tabindex="-1" autocomplete="off" /></label>
+        </p>
+        <div class="field-grid">
+          <div>
+            <label class="field-label" for="rsvp-name">Your Full Name / Family Name *</label>
+            <input id="rsvp-name" name="guest_name" class="field-input" type="text" maxlength="100" required placeholder="e.g., Rajesh &amp; Meena Patel" />
           </div>
-
-          <p class="mantra-text" data-bind="mantra">|| Shree Ganeshaya Namah ||</p>
-
-          <div class="ornate-divider" aria-hidden="true">
-            <svg viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M12 2c2 3.2 2.6 6.2 0 10-2.6-3.8-2-6.8 0-10Z" />
-              <path d="M12 12c-3.5-2.2-6.5-2-9 0 2.5 2 5.5 2.2 9 0Z" />
-              <path d="M12 12c3.5-2.2 6.5-2 9 0-2.5 2-5.5 2.2-9 0Z" />
-            </svg>
+          <div class="field-grid field-grid--2">
+            <div id="guest-field">
+              <label class="field-label" for="rsvp-guests">Number of Guests *</label>
+              <input id="rsvp-guests" name="guest_count" class="field-input" type="number" min="1" max="25" value="2" required />
+            </div>
+            <div>
+              <label class="field-label" for="rsvp-contact">Phone Number or Email *</label>
+              <input id="rsvp-contact" name="contact" class="field-input" type="text" maxlength="100" required placeholder="+91 98... or email" />
+            </div>
           </div>
+          <div id="dietary-field">
+            <label class="field-label" for="rsvp-dietary">Dietary / Special Notes (Optional)</label>
+            <input id="rsvp-dietary" name="dietary" class="field-input" type="text" maxlength="140" placeholder="Dietary needs or arrival notes" />
+          </div>
+          <div>
+            <label class="field-label" for="rsvp-message">Blessings or Note for the Couple</label>
+            <textarea id="rsvp-message" name="message" class="field-textarea" rows="3" maxlength="500" placeholder="Wishing Parth &amp; Darshini a lifetime of joy..."></textarea>
+          </div>
+        </div>
 
-          <p class="prelude-text" data-bind="prelude">Together with our families</p>
+          <p id="preview-note" hidden>Local preview only. No RSVP will be sent.</p>
+          <p role="alert" id="form-error"></p>
+          <button id="submit-rsvp-btn" type="submit" class="gold">Send RSVP &amp; blessings</button>
+        </form>
+        <div id="receipt" hidden>
+          <h3 id="receipt-title" tabindex="-1"></h3>
+          <p id="receipt-info"></p>
+          <button class="outline" id="again"></button>
+        </div>
+      </div>
+    </section>
 
-          <h2 class="couple-script-title" data-bind="coupleNamesStacked">
-            <span class="script-line">Parth</span>
-            <span class="script-amp">&amp;</span>
-            <span class="script-line">Darshini</span>
-          </h2>
-
-          <p class="invite-subtitle" data-bind="inviteLine">
-            joyfully invite you to celebrate the auspicious beginning of our forever
-          </p>
-
-          <!-- Summary Dates -->
-          <div id="hero-dates-grid" class="hero-dates-grid"></div>
-
-          <!-- Live Countdown -->
+    <footer class="farewell">
+      <p class="family-caption" data-bind="closingLine"></p>
           <div class="countdown-box" aria-label="Countdown to the wedding celebrations">
-            <p class="countdown-label">Counting Down to Forever</p>
+            <p class="countdown-label">Celebrations begin in</p>
             <div class="countdown-grid">
               <div class="countdown-unit">
                 <span id="cd-days" class="countdown-unit__num">--</span>
@@ -143,124 +328,11 @@
               </div>
             </div>
           </div>
-
-          <div class="btn-row">
-            <button id="save-all-ics-btn" class="btn-gold" type="button">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                <line x1="16" y1="2" x2="16" y2="6" />
-                <line x1="8" y1="2" x2="8" y2="6" />
-                <line x1="3" y1="10" x2="21" y2="10" />
-              </svg>
-              <span>Save the Dates</span>
-            </button>
-            <a href="#sec-venues" class="btn-outline">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-              <span>Venue Links</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- 2. THE COUPLE & FAMILIES (SON OF / DAUGHTER OF) -->
-      <section id="sec-families" class="section-block">
-        <div class="section-heading reveal-on-scroll">
-          <p class="section-eyebrow">With Blessings &amp; Love</p>
-          <h2 class="section-script-title">Our Families</h2>
-          <p class="section-serif-sub">Two families uniting in celebration &amp; grace</p>
-        </div>
-
-        <div class="families-editorial">
-          <!-- Couple Portrait -->
-          <div class="portrait-showcase reveal-on-scroll">
-            <div class="portrait-image-wrap">
-              <img id="couple-photo-img" src="assets/couple-portrait.jpg" width="1200" height="1020" loading="lazy" alt="Parth and Darshini portrait" />
-              <img src="assets/floral-lotus.png" width="560" height="560" loading="lazy" alt="" class="portrait-lotus-accent portrait-lotus-accent--left" aria-hidden="true" />
-              <img src="assets/floral-lotus.png" width="560" height="560" loading="lazy" alt="" class="portrait-lotus-accent portrait-lotus-accent--right" aria-hidden="true" />
-            </div>
-            <div class="portrait-caption-bar">
-              <p class="portrait-caption-text" data-bind="coupleCaption">
-                Two hearts, one sacred promise, blessed by our families
-              </p>
-            </div>
-          </div>
-
-          <!-- Groom & Bride Parentage Cards -->
-          <div id="families-grid" class="families-grid reveal-on-scroll"></div>
-        </div>
-      </section>
-
-      <!-- 3. WEDDING CELEBRATIONS SCHEDULE -->
-      <section id="sec-events" class="section-block">
-        <div class="section-heading reveal-on-scroll">
-          <p class="section-eyebrow">Auspicious Festivities</p>
-          <h2 class="section-script-title">Wedding Celebrations</h2>
-        </div>
-
-        <div class="day-tabs-wrap reveal-on-scroll">
-          <div id="day-tabs" class="day-tabs" role="group" aria-label="Filter wedding celebration days"></div>
-        </div>
-        <div id="day-schedule-stack" class="day-schedule-stack reveal-on-scroll"></div>
-      </section>
-
-      <!-- 4. VENUES & DIRECTIONS -->
-      <section id="sec-venues" class="section-block">
-        <div class="section-heading reveal-on-scroll">
-          <p class="section-eyebrow">Directions &amp; Locations</p>
-          <h2 class="section-script-title">Wedding Venues</h2>
-          <p class="section-serif-sub">Tap below for instant directions</p>
-        </div>
-
-        <div id="venues-stack" class="venues-stack reveal-on-scroll"></div>
-      </section>
-
-      <!-- 5. BLESSINGS & RSVP -->
-      <section id="sec-rsvp" class="section-block">
-        <div class="rsvp-card reveal-on-scroll">
-          <div class="ornate-divider" aria-hidden="true">
-            <svg viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M12 2c2 3.2 2.6 6.2 0 10-2.6-3.8-2-6.8 0-10Z" />
-              <path d="M12 12c-3.5-2.2-6.5-2-9 0 2.5 2 5.5 2.2 9 0Z" />
-              <path d="M12 12c3.5-2.2 6.5-2 9 0-2.5 2-5.5 2.2-9 0Z" />
-            </svg>
-          </div>
-          <p class="closing-blessings" data-bind="closingLine">
-            Your presence and blessings mean the world to us
-          </p>
-          <p class="rsvp-deadline" data-bind="rsvpDeadline">Kindly RSVP by January 15, 2027</p>
-          <p class="rsvp-note" data-bind="rsvpNote">
-            Please let us know which celebrations you will grace with your presence.
-          </p>
-
-          <div class="btn-row">
-            <button id="open-rsvp-btn" class="btn-gold" type="button">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-                <polyline points="22 4 12 14.01 9 11.01" />
-              </svg>
-              <span>RSVP &amp; Send Blessings</span>
-            </button>
-            <button id="share-bottom-btn" class="btn-outline" type="button">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
-                <polyline points="16 6 12 2 8 6" />
-                <line x1="12" y1="2" x2="12" y2="15" />
-              </svg>
-              <span>Share with Family</span>
-            </button>
-          </div>
-        </div>
-      </section>
-    </article>
+      <button id="share-bottom-btn" class="outline"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg> <span>Share with family</span></button>
+    </footer>
   </main>
 
-  <!-- ======================================================================
-       FLOATING QUICK NAVIGATION DOCK (MOBILE & DESKTOP)
-       ====================================================================== -->
-  <nav class="mobile-bottom-nav" aria-label="Quick section navigation">
+  <nav hidden inert class="mobile-bottom-nav" aria-label="Quick section navigation">
     <a href="#sec-home" class="mobile-nav-link is-active" data-nav="sec-home">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
@@ -289,76 +361,18 @@
       </svg>
       <span>Venues</span>
     </a>
-    <button id="nav-rsvp-btn" class="mobile-nav-link" type="button">
+    <a id="nav-rsvp-btn" href="#sec-rsvp" data-nav="sec-rsvp" class="mobile-nav-link">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
       </svg>
       <span>RSVP</span>
-    </button>
+    </a>
   </nav>
-
-  <!-- ======================================================================
-       RSVP & BLESSINGS MODAL
-       ====================================================================== -->
-  <div id="rsvp-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rsvp-modal-title">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <div>
-          <h3 id="rsvp-modal-title" class="modal-title">RSVP &amp; Blessings</h3>
-          <p class="modal-deadline" data-bind="rsvpDeadline">Kindly RSVP by January 15, 2027</p>
-        </div>
-        <button class="modal-close-btn" type="button" data-close-modal="rsvp-modal" aria-label="Close">&times;</button>
-      </div>
-      <form id="rsvp-form" class="modal-body">
-        <p style="display:none;" aria-hidden="true">
-          <label>Leave blank: <input id="rsvp-honeypot" name="bot_field" type="text" tabindex="-1" autocomplete="off" /></label>
-        </p>
-        <div class="field-grid">
-          <div>
-            <label class="field-label" for="rsvp-name">Your Full Name / Family Name *</label>
-            <input id="rsvp-name" name="guest_name" class="field-input" type="text" maxlength="100" required placeholder="e.g., Rajesh &amp; Meena Patel" />
-          </div>
-          <div class="field-grid field-grid--2">
-            <div>
-              <label class="field-label" for="rsvp-guests">Number of Guests *</label>
-              <input id="rsvp-guests" name="guest_count" class="field-input" type="number" min="1" max="25" value="2" required />
-            </div>
-            <div>
-              <label class="field-label" for="rsvp-contact">Phone Number or Email *</label>
-              <input id="rsvp-contact" name="contact" class="field-input" type="text" maxlength="100" required placeholder="+91 98... or email" />
-            </div>
-          </div>
-          <div>
-            <label class="field-label" for="rsvp-attending">Celebrations Attending</label>
-            <select id="rsvp-attending" name="attending" class="field-select">
-              <option value="Both Days (Feb 10 &amp; Feb 11)">Both Days (Feb 10 &amp; Feb 11)</option>
-              <option value="Day 1 Only (Feb 10, Zanda)">Day 1 Only (Feb 10, Zanda)</option>
-              <option value="Day 2 Only (Feb 11, Hotel Vrundavan)">Day 2 Only (Feb 11, Hotel Vrundavan)</option>
-              <option value="Sending Blessings from Afar">Sending Blessings from Afar</option>
-            </select>
-          </div>
-          <div>
-            <label class="field-label" for="rsvp-dietary">Dietary / Special Notes (Optional)</label>
-            <input id="rsvp-dietary" name="dietary" class="field-input" type="text" maxlength="140" placeholder="e.g., Pure Veg, Jain food, allergies, or arrival note" />
-          </div>
-          <div>
-            <label class="field-label" for="rsvp-message">Blessings or Note for the Couple</label>
-            <textarea id="rsvp-message" name="message" class="field-textarea" rows="3" maxlength="500" placeholder="Wishing Parth &amp; Darshini a lifetime of joy..."></textarea>
-          </div>
-        </div>
-      </form>
-      <div class="modal-footer-actions">
-        <button id="submit-rsvp-btn" class="btn-gold" type="submit" form="rsvp-form" style="flex:1;">
-          <span>Send RSVP &amp; Blessings</span>
-        </button>
-      </div>
-    </div>
-  </div>
 
   <!-- Toast Banner -->
   <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
 
-  <script src="invitation-data.js"></script>
-  <script src="app.js"></script>
+  <script src="invitation-data.js?v=arch1"></script>
+  <script src="app.js?v=arch1"></script>
 </body>
 </html>

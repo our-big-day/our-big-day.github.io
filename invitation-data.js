@@ -27,7 +27,7 @@ window.DEFAULT_INVITATION_DATA = {
   },
   inviteLine: "joyfully invite you to celebrate the auspicious beginning of our forever",
   couplePhoto: "assets/couple-portrait.jpg",
-  coupleCaption: "Two hearts, one sacred promise, blessed by our families",
+  coupleCaption: "The hands that once held ours now bless the ones we hold forever.",
   weddingDateISO: "2027-02-10T08:00:00+05:30",
   closingLine: "Your presence and blessings mean the world to us",
   rsvp: {
